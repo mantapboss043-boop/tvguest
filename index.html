@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Hotel TV Portal</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:#fff;
+    height:100vh;
+    overflow:hidden;
+}
+
+.header{
+    height:100px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.logo img{
+    height:70px;
+}
+
+.logo h1{
+    color:#d4af37;
+    font-size:32px;
+}
+
+.clock{
+    text-align:right;
+}
+
+.clock-time{
+    font-size:42px;
+    font-weight:700;
+}
+
+.clock-date{
+    font-size:18px;
+    opacity:.8;
+}
+
+.welcome{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.welcome h2{
+    font-size:64px;
+    margin-bottom:10px;
+}
+
+.guest{
+    font-size:40px;
+    color:#d4af37;
+}
+
+.menu-grid{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover,
+.card:focus{
+    transform:scale(1.05);
+    border-color:#d4af37;
+}
+
+.icon{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.title{
+    font-size:26px;
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+.desc{
+    opacity:.8;
+}
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:#fff;
+    color:#111;
+    padding:40px;
+    border-radius:20px;
+    width:500px;
+    text-align:center;
+}
+
+.popup-content h2{
+    margin-bottom:15px;
+}
+
+.close-btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#d4af37;
+    cursor:pointer;
+    font-size:16px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">
+<img src="logo.png" alt="Hotel Logo">
+<h1>HOTEL PEKALONGAN</h1>
+</div>
+
+<div class="clock">
+<div class="clock-time" id="clock"></div>
+<div class="clock-date" id="date"></div>
+</div>
+
+</div>
+
+<div class="welcome">
+<h2>Welcome</h2>
+<div class="guest">Mr. Andi Pratama</div>
+</div>
+
+<div class="menu-grid">
+
+<div class="card" onclick="openYoutube()">
+<div class="icon">📺</div>
+<div class="title">YouTube</div>
+<div class="desc">Video & Hiburan</div>
+</div>
+
+<div class="card" onclick="openTivimate()">
+<div class="icon">📡</div>
+<div class="title">TV Live</div>
+<div class="desc">Saluran TV</div>
+</div>
+
+<div class="card" onclick="openNetflix()">
+<div class="icon">🎬</div>
+<div class="title">Netflix</div>
+<div class="desc">Film & Series</div>
+</div>
+
+<div class="card" onclick="showRoomService()">
+<div class="icon">🍽</div>
+<div class="title">Room Service</div>
+<div class="desc">Menu Restoran</div>
+</div>
+
+<div class="card" onclick="showReception()">
+<div class="icon">☎</div>
+<div class="title">Reception</div>
+<div class="desc">Hubungi Front Office</div>
+</div>
+
+<div class="card" onclick="openBrowser()">
+<div class="icon">🌐</div>
+<div class="title">Browser</div>
+<div class="desc">Internet</div>
+</div>
+
+</div>
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2 id="popupTitle"></h2>
+
+<div id="popupText"></div>
+
+<button class="close-btn"
+onclick="closePopup()">
+Tutup </button>
+
+</div>
+
+</div>
+
+<script>
+
+function updateClock(){
+
+const now=new Date();
+
+document.getElementById('clock').innerHTML=
+now.toLocaleTimeString('id-ID',{
+hour:'2-digit',
+minute:'2-digit'
+});
+
+document.getElementById('date').innerHTML=
+now.toLocaleDateString('id-ID',{
+weekday:'long',
+day:'numeric',
+month:'long',
+year:'numeric'
+});
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+function openYoutube(){
+
+if(window.fully){
+fully.startApplication(
+"com.google.android.youtube.tv"
+);
+}else{
+alert("Jalankan melalui Fully Kiosk Browser");
+}
+
+}
+
+function openNetflix(){
+
+if(window.fully){
+fully.startApplication(
+"com.netflix.ninja"
+);
+}else{
+alert("Jalankan melalui Fully Kiosk Browser");
+}
+
+}
+
+function openTivimate(){
+
+if(window.fully){
+fully.startApplication(
+"ar.tvplayer.tv"
+);
+}else{
+alert("Jalankan melalui Fully Kiosk Browser");
+}
+
+}
+
+function openBrowser(){
+window.open(
+"https://www.google.com",
+"_blank"
+);
+}
+
+function showReception(){
+
+document.getElementById('popupTitle').innerHTML =
+"Reception";
+
+document.getElementById('popupText').innerHTML =
+"<h1>Ext. 0</h1><br>Front Office 24 Jam";
+
+document.getElementById('popup').style.display='flex';
+
+}
+
+function showRoomService(){
+
+document.getElementById('popupTitle').innerHTML =
+"Room Service";
+
+document.getElementById('popupText').innerHTML =
+`
+<h3>Menu Favorit</h3>
+<br>
+Nasi Goreng Special<br>
+Club Sandwich<br>
+Mie Goreng Jawa<br>
+Fresh Juice
+`;
+
+document.getElementById('popup').style.display='flex';
+
+}
+
+function closePopup(){
+document.getElementById('popup').style.display='none';
+}
+
+</script>
+
+</body>
+</html>
