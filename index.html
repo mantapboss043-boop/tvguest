@@ -22,11 +22,11 @@ body{
 }
 
 .header{
-    height:100px;
+    height:80px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:0 40px;
+    padding:0 30px;
     border-bottom:1px solid rgba(255,255,255,.15);
 }
 
@@ -37,12 +37,14 @@ body{
 }
 
 .logo img{
-    height:70px;
+    height:clamp(35px,4vw,50px);
+    width:auto;
 }
 
 .logo h1{
     color:#d4af37;
-    font-size:32px;
+    font-size:24px;
+    font-weight:600;
 }
 
 .clock{
